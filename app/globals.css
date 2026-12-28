@@ -1,0 +1,117 @@
+@import "tailwindcss";
+
+/*
+ * AMIMT design tokens — "heritage editorial".
+ * Oxblood + antique gold + ivory: collegiate and premium, and clearly
+ * different from the teal/gold look most regional college sites use.
+ */
+@theme {
+  --font-display: "Playfair Display Variable", "Playfair Display", Georgia, serif;
+  --font-sans: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --color-ink: #12141c;
+  --color-ink-soft: #4b4f5e;
+  --color-ivory: #f8f3ea;
+  --color-paper: #fffdf8;
+  --color-oxblood: #7b1730;
+  --color-oxblood-deep: #4a0c1c;
+  --color-oxblood-night: #2a0711;
+  --color-gold: #c8973f;
+  --color-gold-bright: #e6be6a;
+  --color-gold-ink: #8a6420;
+  --color-sage: #2f6b5e;
+  --color-line: #e7dccb;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html { scroll-behavior: smooth; overflow-x: clip; scroll-padding-top: 96px; }
+:root { --nav-h: 84px; }
+body {
+  overflow-x: clip;
+  background: var(--color-ivory);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+/* ---------- Typography ---------- */
+body { font-size: 15.5px; line-height: 1.7; }
+h1, h2, h3, h4 { text-wrap: balance; }
+p, li, blockquote { text-wrap: pretty; }
+/* Playfair: lining numerals and slightly tighter tracking at display sizes. */
+.font-display {
+  font-feature-settings: "kern", "liga", "lnum";
+  font-variant-numeric: lining-nums;
+  letter-spacing: -0.015em;
+}
+.font-display em, .font-display .italic, em.font-display { letter-spacing: -0.005em; }
+.num { font-variant-numeric: lining-nums tabular-nums; }
+
+::selection { background: var(--color-gold-bright); color: var(--color-ink); }
+:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 3px; border-radius: 6px; }
+
+/* Subtle paper grain over the whole page */
+.grain::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 90; opacity: .045;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Fine diagonal hatching used on dark panels */
+.hatch {
+  background-image: repeating-linear-gradient(135deg, rgb(255 255 255 / .035) 0 1px, transparent 1px 14px);
+}
+/* Faint "jaali" lattice pattern used on light panels */
+.lattice {
+  background-image:
+    radial-gradient(circle at 50% 50%, rgb(123 23 48 / .07) 1.2px, transparent 1.6px),
+    linear-gradient(45deg, transparent 48.5%, rgb(200 151 63 / .09) 49.5% 50.5%, transparent 51.5%),
+    linear-gradient(-45deg, transparent 48.5%, rgb(200 151 63 / .09) 49.5% 50.5%, transparent 51.5%);
+  background-size: 28px 28px;
+}
+
+/* Gold hairline rule with a diamond in the middle */
+.rule-diamond { display: flex; align-items: center; gap: .75rem; color: var(--color-gold); }
+.rule-diamond::before, .rule-diamond::after { content: ""; height: 1px; flex: 1; background: currentColor; opacity: .6; }
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(26px); transition: opacity .9s var(--ease-out-soft), transform .9s var(--ease-out-soft); transition-delay: var(--d, 0ms); }
+.reveal.is-in { opacity: 1; transform: none; }
+
+/* Hero entrance (runs on load, not on scroll) */
+.rise { animation: rise .9s var(--ease-out-soft) both; animation-delay: var(--d, 0ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+/* Slow Ken Burns on the hero photo */
+.kenburns { animation: kenburns 24s ease-out both; }
+@keyframes kenburns { from { transform: scale(1.12); } to { transform: scale(1); } }
+
+/* Notice ticker */
+.marquee { mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.marquee-track { display: flex; width: max-content; animation: marquee 45s linear infinite; }
+.marquee:hover .marquee-track, .marquee:focus-within .marquee-track { animation-play-state: paused; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+.spin-slow { animation: spin 30s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Collegiate arch frame */
+@utility arch { border-radius: 999px 999px 24px 24px; }
+
+/* Link underline animation */
+.link-u { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size .4s var(--ease-out-soft); }
+.link-u:hover, .link-u:focus-visible { background-size: 100% 1.5px; }
+
+/* Drop cap for leadership messages */
+.dropcap::first-letter {
+  float: left; font-family: var(--font-display); font-size: 3.6em; line-height: .8;
+  padding: .08em .12em 0 0; color: var(--color-oxblood); font-weight: 600;
+}
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .reveal { opacity: 1; transform: none; }
+}
