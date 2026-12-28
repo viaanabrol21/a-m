@@ -11,6 +11,13 @@ The project installs a compatible Node 22 runtime as a development dependency. R
 
 Only run one development server for this project at a time. If Next.js reports another server is already running, stop that project server before restarting.
 
+## GitHub Pages
+Every push to `main` builds a static export and deploys it with `.github/workflows/deploy-pages.yml`
+to https://viaanabrol21.github.io/a-m/. The build sets `GITHUB_PAGES=true`, which turns on
+`output: "export"` and `basePath` in `next.config.ts`. Use `asset("/images/...")` from `lib/asset.ts`
+for any new `<img>` path so the `/a-m` prefix is added. GitHub Pages can't send the security headers
+from `next.config.ts`; they only apply when the site runs on a server (e.g. Vercel).
+
 ## Where to edit
 - **All text, numbers, contacts, programmes, leaders, notices, events, downloads and photos:** `data/site.ts`
 - Colours and fonts: `app/globals.css` (the `@theme` block)

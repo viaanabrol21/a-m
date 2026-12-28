@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/asset";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Logo, { Crest } from "./Logo";
 import Icon from "./Icon";
@@ -58,7 +59,7 @@ function MegaPanel({ item, open, onNavigate }: { item: NavItem; open: boolean; o
         {f?.kind === "image" && (
           <a href={f.href} onClick={onNavigate} tabIndex={open ? 0 : -1} className="group/f relative hidden min-h-[300px] overflow-hidden bg-oxblood-night text-paper lg:block">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={f.img} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-[1.2s] ease-[var(--ease-out-soft)] group-hover/f:scale-105" />
+            <img src={asset(f.img)} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-[1.2s] ease-[var(--ease-out-soft)] group-hover/f:scale-105" />
             <span className="absolute inset-0 bg-gradient-to-t from-oxblood-night via-oxblood-night/50 to-transparent" />
             <span className="absolute inset-x-0 bottom-0 p-7">
               <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-gold-bright">{f.eyebrow}</span>

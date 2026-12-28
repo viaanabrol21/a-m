@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/asset";
 import { useState } from "react";
 import Icon from "./Icon";
 import { leaders } from "@/data/site";
@@ -7,7 +8,7 @@ import { leaders } from "@/data/site";
 function Portrait({ photo, initials, name }: { photo?: string; initials: string; name: string }) {
   if (photo) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={photo} alt={name} className="absolute inset-0 h-full w-full object-cover" />;
+    return <img src={asset(photo)} alt={name} className="absolute inset-0 h-full w-full object-cover" />;
   }
   return (
     <div className="absolute inset-0 bg-gradient-to-b from-oxblood to-oxblood-night" aria-hidden>
@@ -57,7 +58,7 @@ export default function LeadershipTabs() {
             >
               {x.photo ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={x.photo} alt="" className={`h-12 w-12 shrink-0 rounded-full object-cover object-top ring-2 transition-all ${on ? "ring-gold" : "ring-line"}`} />
+                <img src={asset(x.photo)} alt="" className={`h-12 w-12 shrink-0 rounded-full object-cover object-top ring-2 transition-all ${on ? "ring-gold" : "ring-line"}`} />
               ) : (
                 <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-full font-display text-lg font-bold transition-colors ${on ? "bg-gold text-oxblood-night" : "bg-ivory text-oxblood"}`}>
                   {x.initials}

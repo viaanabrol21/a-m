@@ -32,16 +32,31 @@ const securityHeaders = [
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
 ];
 
+/**
+ * GitHub Pages build (set GITHUB_PAGES=true, as the deploy workflow does):
+ * static export served from https://<user>.github.io/<repo>/.
+ * Static hosting can't send custom headers, so headers() is left out there.
+ */
+const isPages = process.env.GITHUB_PAGES === "true";
+const basePath = isPages ? process.env.PAGES_BASE_PATH ?? "/a-m" : "";
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
   turbopack: { root: process.cwd() },
   reactStrictMode: true,
+  basePath,
+  env: { NEXT_PUBLIC_BASE_PATH: basePath },
   images: {
+    unoptimized: isPages,
     remotePatterns: [{ protocol: "https", hostname: "images.unsplash.com" }],
   },
-  async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
-  },
+  ...(isPages
+    ? { output: "export" as const, trailingSlash: true }
+    : {
+        async headers() {
+          return [{ source: "/:path*", headers: securityHeaders }];
+        },
+      }),
 };
 
 export default nextConfig;

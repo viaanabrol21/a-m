@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import Header from "@/components/Header";
 import Photo from "@/components/Photo";
 import Counter from "@/components/Counter";
@@ -181,12 +182,12 @@ export default function Home() {
           <ul className="mx-auto grid max-w-[1320px] grid-cols-2 divide-line px-5 lg:grid-cols-4 lg:divide-x">
             <li className="flex items-center gap-4 py-6 lg:pr-6">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/aicte.png" alt="AICTE logo" width={52} height={52} className="h-13 w-13 shrink-0 object-contain" />
+              <img src={asset("/brand/aicte.png")} alt="AICTE logo" width={52} height={52} className="h-13 w-13 shrink-0 object-contain" />
               <span className="leading-tight"><span className="block text-[11px] font-extrabold uppercase tracking-[0.16em] text-gold-ink">Approved by</span><span className="font-display text-lg font-bold">AICTE, New Delhi</span></span>
             </li>
             <li className="flex items-center gap-4 py-6 lg:px-6">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/ikgptu.png" alt="IKGPTU logo" width={52} height={52} className="h-13 w-13 shrink-0 object-contain" />
+              <img src={asset("/brand/ikgptu.png")} alt="IKGPTU logo" width={52} height={52} className="h-13 w-13 shrink-0 object-contain" />
               <span className="leading-tight"><span className="block text-[11px] font-extrabold uppercase tracking-[0.16em] text-gold-ink">Affiliated to</span><span className="font-display text-lg font-bold">IKGPTU, Kapurthala</span></span>
             </li>
             <li className="flex items-center gap-4 border-t border-line py-6 lg:border-t-0 lg:px-6">
@@ -590,14 +591,14 @@ export default function Home() {
               {press.map((n, i) => (
                 <li key={n.src} style={d(i * 90)} className={`reveal ${i % 2 ? "lg:mt-10" : ""}`}>
                   <a
-                    href={n.src}
+                    href={asset(n.src)}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`group block rounded-[6px] bg-paper p-3 pb-5 shadow-[0_24px_50px_-28px_rgb(42_7_17/.55)] ring-1 ring-line transition-all duration-500 ease-[var(--ease-out-soft)] hover:-translate-y-2 hover:rotate-0 ${["-rotate-[1.4deg]", "rotate-[1.2deg]", "-rotate-[0.8deg]", "rotate-[1.6deg]"][i]}`}
                   >
                     <span className="relative block aspect-[4/3.4] overflow-hidden rounded-[3px] bg-ivory">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={n.src} alt={`Newspaper clipping: ${n.title}`} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top sepia-[.15] transition-transform duration-700 group-hover:scale-105" />
+                      <img src={asset(n.src)} alt={`Newspaper clipping: ${n.title}`} loading="lazy" className="absolute inset-0 h-full w-full object-cover object-top sepia-[.15] transition-transform duration-700 group-hover:scale-105" />
                       <span className="absolute bottom-3 right-3 grid h-9 w-9 place-items-center rounded-full bg-paper/95 text-oxblood opacity-0 shadow transition-opacity group-hover:opacity-100"><Icon name="expand" size={16} /></span>
                     </span>
                     <span className="mt-4 block px-1 font-display text-[1.3rem] font-bold leading-snug">{n.title}</span>

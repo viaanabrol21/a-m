@@ -1,4 +1,5 @@
 "use client";
+import { asset } from "@/lib/asset";
 import { useEffect, useRef, useState } from "react";
 
 type Props = { src: string; alt: string; className?: string; tone?: string; eager?: boolean; caption?: boolean };
@@ -31,7 +32,7 @@ export default function Photo({ src, alt, className = "", tone = "from-oxblood t
         // eslint-disable-next-line @next/next/no-img-element
         <img
           ref={img}
-          src={src}
+          src={asset(src)}
           alt={alt}
           loading={eager ? "eager" : "lazy"}
           decoding="async"

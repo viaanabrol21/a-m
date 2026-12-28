@@ -1,3 +1,4 @@
+import { asset } from "@/lib/asset";
 import { site } from "@/data/site";
 
 /**
@@ -9,7 +10,7 @@ export function Crest({ size = 60, className = "" }: { size?: number; className?
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src="/brand/crest.png"
+      src={asset("/brand/crest.png")}
       alt=""
       width={size}
       height={Math.round(size * 157 / 146)}
